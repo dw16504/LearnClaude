@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Demo</title>
+</head>
+<body>
+    <h1>Send me your info</h1>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name">
+
+        <br><br>
+
+        <label for="Reference Humber">Ref:</label>
+        <input type="text" id="ref_number" name="ref_number">
+
+        <br><br>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    {% if name %}
+        <h2>Submitted Data</h2>
+        <p>Name: {{ name }}</p>
+        <p>Favorite color: {{ ref_number }}</p>
+    {% endif %}
+</body>
+</html>
